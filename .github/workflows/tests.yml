@@ -1,0 +1,28 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.3', '8.4', '8.5']
+        illuminate: ['12', '13']
+        exclude:
+          - php: '8.3'
+            illuminate: '13'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:v2
+          coverage: none
+      - run: composer validate --strict
+      - run: composer require --no-update 'illuminate/database:^${{ matrix.illuminate }}.0' 'illuminate/config:^${{ matrix.illuminate }}.0'
+      - run: composer update --no-interaction --prefer-dist
+      - run: composer lint
+      - run: composer test
+      - run: php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 tests/run.php

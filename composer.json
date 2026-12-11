@@ -1,0 +1,30 @@
+{
+    "name": "0x15f/rawdog",
+    "description": "Native Laravel raw expressions without facade dispatch or database connection resolution.",
+    "type": "library",
+    "keywords": ["laravel", "sql", "query-builder", "expression", "performance"],
+    "homepage": "https://github.com/0x15f/php-rawdog",
+    "license": "MIT",
+    "authors": [{"name": "Jake Casto", "homepage": "https://github.com/0x15f"}],
+    "require": {
+        "php": "^8.3",
+        "illuminate/database": "^12.0 || ^13.0"
+    },
+    "require-dev": {
+        "illuminate/config": "^12.0 || ^13.0"
+    },
+    "autoload": {
+        "files": ["src/functions.php"]
+    },
+    "scripts": {
+        "test": "@php tests/run.php",
+        "lint": "find src tests benchmarks -name '*.php' -print0 | xargs -0 -n1 php -l",
+        "benchmark": "@php benchmarks/run.php"
+    },
+    "support": {
+        "issues": "https://github.com/0x15f/php-rawdog/issues",
+        "source": "https://github.com/0x15f/php-rawdog"
+    },
+    "config": {"sort-packages": true},
+    "archive": {"exclude": ["/vendor", "/tests", "/benchmarks", "/.github", "/composer.lock"]}
+}
