@@ -1,0 +1,21 @@
+{
+  "name": "php-rawdog-tooling",
+  "private": true,
+  "scripts": {
+    "prepare": "husky",
+    "format:staged": "lint-staged",
+    "commitlint": "commitlint",
+    "format:check": "prettier --check .github .husky package.json commitlint.config.cjs .lintstagedrc.json .prettierrc.json release-please-config.json .release-please-manifest.json",
+    "check": "composer lint && composer test"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.7.4"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

@@ -62,11 +62,11 @@ The function removes the facade → database manager → connection dispatch pat
 
 Measured locally on PHP 8.4.7 with Illuminate 13.46.0, using the SQL string `count(*) AS total` for the first two columns:
 
-| Mode | `new Expression(...)` | `rawdog(...)` | `DB::raw(...)` (varying integer) |
-| --- | ---: | ---: | ---: |
-| OPcache off, JIT off | 53.9 ns | 104.3 ns | 2,181.7 ns |
-| OPcache on, JIT off | 52.1 ns | 104.5 ns | 1,896.5 ns |
-| OPcache on, tracing JIT on | 33.4 ns | 47.7 ns | 891.6 ns |
+| Mode                       | `new Expression(...)` | `rawdog(...)` | `DB::raw(...)` (varying integer) |
+| -------------------------- | --------------------: | ------------: | -------------------------------: |
+| OPcache off, JIT off       |               53.9 ns |      104.3 ns |                       2,181.7 ns |
+| OPcache on, JIT off        |               52.1 ns |      104.5 ns |                       1,896.5 ns |
+| OPcache on, tracing JIT on |               33.4 ns |       47.7 ns |                         891.6 ns |
 
 These are host-specific warm-call medians. In this run the JIT-enabled function's SQL-string rounds ranged from 46.7 to 48.5 ns. The function also measures varying integers; its medians were 107.0 ns, 105.2 ns, and 47.2 ns in the same three modes. The binding-argument rejection check is included in every function measurement.
 
@@ -95,6 +95,10 @@ CI is configured for Illuminate 12 on PHP 8.3–8.5 and Illuminate 13 on PHP 8.4
 
 Locally verified on PHP 8.4.7 with Illuminate 13.46.0: all 9 tests passed with JIT disabled and enabled, Composer validation passed, and PHP syntax checks passed. The other configured CI versions have not been executed by this checkout.
 
+Install Node.js 24+ and run `npm ci` to enable Conventional Commit checks and staged formatting. See [CONTRIBUTING.md](CONTRIBUTING.md) for development and release instructions.
+
 ## Publishing
 
 Source is hosted at [0x15f/php-rawdog](https://github.com/0x15f/php-rawdog) and the Composer package is [0x15f/rawdog](https://packagist.org/packages/0x15f/rawdog). Tag semantic releases such as `v0.1.0`; Composer derives versions from Git tags.
+
+Conventional commits drive release-please release PRs with automatic changelog and version updates. The release workflow runs CI before publishing a tagged source archive and checksums. Both release-please tags and manually pushed stable version tags use that pipeline.
